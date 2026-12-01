@@ -7,11 +7,11 @@ test_nj.py - Verificación de la implementación propia de NJ (nj.py).
 3. Comparación con la implementación de referencia de Biopython
    (DistanceTreeConstructor.nj) sobre la matriz COX1: topología y ramas.
 
-Uso:  python test_nj.py      (necesita distancias.csv en la misma carpeta)
+Uso:  python test_nj.py
 """
 import numpy as np
 
-from nj import (leer_matriz, validar_matriz, neighbor_joining,
+from nj import (cargar_matriz, validar_matriz, neighbor_joining,
                 distancias_arbol)
 
 
@@ -72,11 +72,11 @@ def prueba_aditiva():
 
 
 # ---------------------------------------------------------------- 3. Biopython
-def comparar_biopython(ruta="distancias.csv"):
+def comparar_biopython():
     print("== 3. Comparación con Biopython (DistanceTreeConstructor.nj) ==")
     from Bio.Phylo.TreeConstruction import DistanceMatrix, DistanceTreeConstructor
 
-    nombres, D = leer_matriz(ruta)
+    nombres, D = cargar_matriz()
     raiz, _ = neighbor_joining(nombres, D, verbose=False)
     T_propio = distancias_arbol(raiz, nombres)
 

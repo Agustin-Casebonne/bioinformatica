@@ -1,8 +1,8 @@
 """
 nj.py - Implementación propia de Neighbor-Joining (Saitou y Nei, 1987).
 
-Lee la matriz de distancias p generada por procesar_datos.py (distancias.csv),
-la valida, reconstruye el árbol con NJ y exporta:
+Usa la matriz de distancias p de COX1 calculada con procesar_datos.py
+(incluida en el código, o leída de un CSV con --matriz), la valida, reconstruye el árbol con NJ y exporta:
   - arbol-nj.nwk            árbol sin raíz (Newick)
   - arbol-nj-enraizado.nwk  árbol enraizado en el punto medio de la rama del grupo externo
   - iteraciones-nj.csv      resumen de cada iteración (par unido, Q mínimo, ramas)
@@ -10,8 +10,8 @@ la valida, reconstruye el árbol con NJ y exporta:
   - arbol-nj.png            representación gráfica del árbol enraizado
 
 Uso:
-  python nj.py                                  # usa distancias.csv y Hylobates_lar
-  python nj.py --matriz otra.csv --externo Pongo_pygmaeus
+  python nj.py                                  # matriz COX1 incluida, raíz en Hylobates_lar
+  python nj.py --matriz distancias.csv          # leer la matriz de un CSV
 
 Código propio. Solo se usan numpy (matrices), csv/json (E/S) y, para
 dibujar, Bio.Phylo + matplotlib. No se llama a ninguna función de biblioteca
@@ -25,6 +25,25 @@ from io import StringIO
 import numpy as np
 
 TOL = 1e-9
+
+# Matriz de distancias p de COX1 (5 decimales), la misma que aparece en el
+# informe. Se usa cuando no se indica un archivo con --matriz.
+NOMBRES_COX1 = ["Homo_sapiens", "Pan_troglodytes", "Gorilla_gorilla",
+                "Pongo_pygmaeus", "Hylobates_lar"]
+D_COX1 = np.array([
+    [0.00000, 0.08690, 0.10895, 0.14462, 0.14916],
+    [0.08690, 0.00000, 0.10052, 0.14332, 0.15499],
+    [0.10895, 0.10052, 0.00000, 0.15110, 0.14462],
+    [0.14462, 0.14332, 0.15110, 0.00000, 0.15305],
+    [0.14916, 0.15499, 0.14462, 0.15305, 0.00000],
+])
+
+
+def cargar_matriz(ruta=None):
+    """Lee la matriz de un CSV si se indica; si no, usa la matriz COX1 incluida."""
+    if ruta:
+        return leer_matriz(ruta)
+    return list(NOMBRES_COX1), D_COX1.copy()
 
 
 # ---------------------------------------------------------------- lectura
@@ -94,7 +113,13 @@ def neighbor_joining(nombres, D, verbose=True):
         r = D.sum(axis=1)
         Q = (n - 2) * D - r[:, None] - r[None, :]
         np.fill_diagonal(Q, np.inf)
-        i, j = np.unravel_index(np.argmin(Q), Q.shape)
+        # Empates: con n = 4 los pares complementarios tienen exactamente el
+        # mismo Q. Si varios pares empatan (dentro de TOL), se une el de menor
+        # distancia d(i,j), para que el resultado no dependa del redondeo.
+        q_min = Q.min()
+        empatados = [(D[a, b], a, b) for a in range(n) for b in range(a + 1, n)
+                     if Q[a, b] <= q_min + TOL]
+        _, i, j = min(empatados)
         if i > j:
             i, j = j, i
 
@@ -267,11 +292,11 @@ def dibujar(newick, ruta_png, titulo):
 
 def main():
     ap = argparse.ArgumentParser(description="Neighbor-Joining propio")
-    ap.add_argument("--matriz", default="distancias.csv")
+    ap.add_argument("--matriz", default=None, help="CSV opcional con la matriz")
     ap.add_argument("--externo", default="Hylobates_lar")
     args = ap.parse_args()
 
-    nombres, D = leer_matriz(args.matriz)
+    nombres, D = cargar_matriz(args.matriz)
     validar_matriz(D)
     print(f"Matriz {D.shape[0]}x{D.shape[1]} válida: cuadrada, simétrica, "
           f"diagonal nula, sin negativos.")
