@@ -32,7 +32,7 @@ python nj.py                 # árbol NJ a partir de distancias.csv
 python test_nj.py            # pruebas de verificación
 ```
 
-Opciones de `nj.py`: `--matriz <csv>` (por defecto `distancias.csv`) y
+Opciones de `nj.py`: `--matriz <csv>` (por defecto, matriz COX1 incluida en el script) y
 `--externo <taxón>` para enraizar (por defecto `Hylobates_lar`).
 
 ## Salidas de `nj.py`
