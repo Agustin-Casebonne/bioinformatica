@@ -13,7 +13,7 @@ Autores: Agustín Darío Casebonne, Jaime Rivero Santana
 | `generar_animacion.py` | Proporcionado | Animación de las secuencias, matrices y pasos de UPGMA |
 | `nj.py` | Propio | Lectura y validación de la matriz, Neighbor-Joining, exportación y figura |
 | `test_nj.py` | Propio | Pruebas: validación, matriz aditiva conocida, comparación con Biopython |
-| `Árbol filogenético` Práctica A.pdf | Propio | Informe de la práctica |
+| `Árbol filogenético Práctica A.pdf` | Propio | Informe de la práctica |
 
 ## Requisitos
 
