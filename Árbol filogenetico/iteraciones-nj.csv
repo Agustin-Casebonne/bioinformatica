@@ -1,0 +1,4 @@
+iteracion,n,par,Q_min,rama_1,rama_2,rama_3,nuevo_nodo,distancias_nuevo_nodo
+1,5,Pongo_pygmaeus+Hylobates_lar,-0.734760,0.074903,0.078147,,N1,Homo_sapiens=0.070365; Pan_troglodytes=0.072630; Gorilla_gorilla=0.071335
+2,4,Gorilla_gorilla+N1,-0.352465,0.052286,0.019049,,N2,Homo_sapiens=0.053990; Pan_troglodytes=0.050907
+3,3,Homo_sapiens+Pan_troglodytes+N2,,0.044991,0.041909,0.008999,,

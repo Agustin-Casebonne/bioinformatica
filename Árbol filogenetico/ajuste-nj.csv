@@ -1,0 +1,11 @@
+par,distancia_p,distancia_arbol,residuo
+Homo_sapiens-Pan_troglodytes,0.086900,0.086900,+0.000000
+Homo_sapiens-Gorilla_gorilla,0.108950,0.106276,-0.002674
+Homo_sapiens-Pongo_pygmaeus,0.144620,0.147942,+0.003322
+Homo_sapiens-Hylobates_lar,0.149160,0.151185,+0.002025
+Pan_troglodytes-Gorilla_gorilla,0.100520,0.103194,+0.002674
+Pan_troglodytes-Pongo_pygmaeus,0.143320,0.144860,+0.001540
+Pan_troglodytes-Hylobates_lar,0.154990,0.148103,-0.006887
+Gorilla_gorilla-Pongo_pygmaeus,0.151100,0.146238,-0.004862
+Gorilla_gorilla-Hylobates_lar,0.144620,0.149482,+0.004862
+Pongo_pygmaeus-Hylobates_lar,0.153050,0.153050,+0.000000
